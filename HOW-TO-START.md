@@ -59,16 +59,17 @@ Cose da annotare dall'esplorazione:
 ## 3. Scelta e acquisto dei componenti
 
 ### 3.1 Elenco componenti
+Nella seguente tabellavengono elencati i componenti della mia installazione:
 
 | Componente | Modello / specifiche | Quantità | Dove acquistato | Prezzo |
 |---|---|---|---|---|
-| Single-board computer | Raspberry Pi 3 | 1 | _da completare_ | _…_ |
-| Pannelli LED RGB | 64×32, HUB75, driver FM6126A | 2 | _da completare_ | _…_ |
-| Alimentatore | 5V, _…_ A | 1 | _da completare_ | _…_ |
-| Microsd | _…_ GB, classe _…_ | 1 | _da completare_ | _…_ |
-| Cavi / connettori | Flat HUB75, cavi power | _…_ | _da completare_ | _…_ |
-| Bonnet / HAT (opzionale) | _…_ | _…_ | _da completare_ | _…_ |
-| Casse Bluetooth (audio) | _…_ | 1 | _da completare_ | _…_ |
+| Single-board computer | Raspberry Pi 3 | 1 | https://www.amazon.it/Raspberry-PI-3B-1GB-Pi%C3%B9/dp/B0BNJPL4MW/ | 60€ |
+| Pannelli LED RGB | 64×32, HUB75, driver FM6126A | 2 | https://www.amazon.it/Waveshare-Full-Color-Matrix-Adjustable-Brightness/dp/B0CLV5MHPX | 35€ |
+| Alimentatore | 5V, 5A | 1 | TBD | TBD |
+| Microsd |32 GB, classe 10 | 1 | https://www.amazon.it/dp/B06XYDY93V | TBD |
+| Cavi / connettori | QUARKZMAN 2Pz Cavo a nastro piatto flessibile passo 2mm L30cm W16mm 16pin | 2 | https://www.amazon.it/dp/B0CQRKZ135 | 12€ |
+| Bonnet / HAT (opzionale) | Adafruit Triple LED Matrix Bonnet per Raspberry Pi  |1 | https://www.amazon.it/dp/B0FHJRTJTH?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1 | 23€ |
+| Casse Bluetooth (audio) | Panasonic SC-HTB200EGK | 1 | https://www.amazon.it/Panasonic-SC-HTB200EGK-Soundbox-Bluetooth-Nero/dp/B07CJ371FZ/ | circa 85€ |
 
 ![Panoramica di tutti i componenti acquistati](docs/images/03-componenti-panoramica.jpg)
 
@@ -84,9 +85,8 @@ Perché un Pi 3: disponibilità, costo, compatibilità con la libreria. Limiti n
 Cosa guardare prima dell'acquisto: **pitch** (distanza tra i LED, es. P3 / P4 / P5), **scan rate**, **driver chip**
 (il nostro è FM6126A: richiede il flag `--led-panel-type=FM6126A`), connettore HUB75 e qualità delle foto/recensioni.
 
-![Pannello LED 64x32 - fronte](docs/images/03-pannello-fronte.jpg)
+![Pannello LED 64x32](docs/images/03-Waveshare RGB Full-Color LED Matrix Panel.jpg)
 
-![Pannello LED 64x32 - retro con connettori HUB75](docs/images/03-pannello-retro.jpg)
 
 ### 3.4 Alimentazione
 
@@ -99,7 +99,16 @@ dell'alimentatore e dei cavi di sezione adeguata.
 
 Cavi flat HUB75, cavetti power con capicorda, eventuale scheda di adattamento/bonnet, case o supporto.
 
-![Cavi e accessori](docs/images/03-accessori.jpg)
+![Cavi e accessori_1](docs/images/03-Adafruit.jpg)
+
+![Cavi e accessori_2](docs/images/03-cavi.jpg)
+
+### 3.6 Soundbar
+
+Opzionale l'acuisto di una Soundbar per gli effetti sonori
+
+![Soundbar](docs/images/03-Soundbar.JPEG)
+
 
 ---
 
