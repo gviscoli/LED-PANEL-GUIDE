@@ -1,0 +1,248 @@
+# HOW-TO-START — Com'è nato il progetto LED Panel
+
+Questa guida racconta il percorso dall'idea iniziale al primo testo scorrevole sui pannelli: l'esplorazione della
+libreria, la scelta e l'acquisto dell'hardware, il cablaggio, i primi esperimenti sul Raspberry Pi.
+Per l'architettura software finale vedi [ARCHITETTURA.md](ARCHITETTURA.md), per installazione ed esecuzione il
+[README.md](README.md).
+
+> **Come usare i placeholder immagine**: ogni sezione contiene righe del tipo `![descrizione](docs/images/nome.jpg)`.
+> Salva le tue foto in `docs/images/` con il nome indicato (o modifica il percorso) e verranno mostrate automaticamente.
+
+## Indice
+
+1. [L'idea](#1-lidea)
+2. [Esplorazione della libreria rpi-rgb-led-matrix](#2-esplorazione-della-libreria-rpi-rgb-led-matrix)
+3. [Scelta e acquisto dei componenti](#3-scelta-e-acquisto-dei-componenti)
+4. [Preparazione del Raspberry Pi](#4-preparazione-del-raspberry-pi)
+5. [Cablaggio e alimentazione](#5-cablaggio-e-alimentazione)
+6. [Primo accensione: gli esperimenti con la libreria](#6-primo-accensione-gli-esperimenti-con-la-libreria)
+7. [Problemi incontrati e soluzioni](#7-problemi-incontrati-e-soluzioni)
+8. [Dal test al progetto Python](#8-dal-test-al-progetto-python)
+9. [Setup finale](#9-setup-finale)
+10. [Prossimi passi](#10-prossimi-passi)
+
+---
+
+## 1. L'idea
+
+<!-- Racconta qui da dove è partita la curiosità: un video, un'insegna LED vista da qualche parte, la voglia di
+     un display "da scrivania" controllabile da browser, ecc. -->
+
+_Da completare: motivazione, obiettivi iniziali, budget e tempo che volevi dedicarci._
+
+![Ispirazione / idea iniziale](docs/images/01-idea.jpg)
+
+---
+
+## 2. Esplorazione della libreria rpi-rgb-led-matrix
+
+Punto di partenza: [hzeller/rpi-rgb-led-matrix](https://github.com/hzeller/rpi-rgb-led-matrix), la libreria C++
+(con binding Python) che pilota pannelli LED RGB HUB75 direttamente dai pin GPIO del Raspberry Pi.
+
+Cose da annotare dall'esplorazione:
+
+- **Cosa fa la libreria**: multiplexing dei pannelli HUB75, PWM software, double buffering.
+- **Pannelli supportati**: dimensioni (32×16, 32×32, 64×32, 64×64), chain (pannelli in serie) e parallel.
+- **Modelli di Raspberry Pi** compatibili e relative prestazioni (differenze Pi 3 / Pi 4 / Pi Zero).
+- **Hardware mapping**: `regular`, `adafruit-hat`, `adafruit-hat-pwm`, ecc. — dipende da come si collega il pannello.
+- **Opzioni da riga di comando** che si sono rivelate fondamentali (`--led-rows`, `--led-cols`, `--led-chain`,
+  `--led-gpio-mapping`, `--led-slowdown-gpio`, `--led-panel-type`).
+- **Demo incluse** (`demo`, `text-example`, `scrolling-text-example`, `image-example`) usate per i primi test.
+- **Documentazione letta**: README principale, `wiring.md`, sezione troubleshooting, pagina dei binding Python.
+
+![Repository GitHub della libreria](docs/images/02-github-libreria.png)
+
+![Esempio di demo ufficiale della libreria](docs/images/02-demo-ufficiali.jpg)
+
+---
+
+## 3. Scelta e acquisto dei componenti
+
+### 3.1 Elenco componenti
+
+| Componente | Modello / specifiche | Quantità | Dove acquistato | Prezzo |
+|---|---|---|---|---|
+| Single-board computer | Raspberry Pi 3 | 1 | _da completare_ | _…_ |
+| Pannelli LED RGB | 64×32, HUB75, driver FM6126A | 2 | _da completare_ | _…_ |
+| Alimentatore | 5V, _…_ A | 1 | _da completare_ | _…_ |
+| Microsd | _…_ GB, classe _…_ | 1 | _da completare_ | _…_ |
+| Cavi / connettori | Flat HUB75, cavi power | _…_ | _da completare_ | _…_ |
+| Bonnet / HAT (opzionale) | _…_ | _…_ | _da completare_ | _…_ |
+| Casse Bluetooth (audio) | _…_ | 1 | _da completare_ | _…_ |
+
+![Panoramica di tutti i componenti acquistati](docs/images/03-componenti-panoramica.jpg)
+
+### 3.2 Raspberry Pi 3
+
+Perché un Pi 3: disponibilità, costo, compatibilità con la libreria. Limiti noti (CPU, necessità di
+`gpio_slowdown`).
+
+![Raspberry Pi 3](docs/images/03-raspberry-pi-3.jpg)
+
+### 3.3 Pannelli LED 64×32
+
+Cosa guardare prima dell'acquisto: **pitch** (distanza tra i LED, es. P3 / P4 / P5), **scan rate**, **driver chip**
+(il nostro è FM6126A: richiede il flag `--led-panel-type=FM6126A`), connettore HUB75 e qualità delle foto/recensioni.
+
+![Pannello LED 64x32 - fronte](docs/images/03-pannello-fronte.jpg)
+
+![Pannello LED 64x32 - retro con connettori HUB75](docs/images/03-pannello-retro.jpg)
+
+### 3.4 Alimentazione
+
+Calcolo del consumo: ogni pannello 64×32 può assorbire fino a ~4 A a 5V a piena luminosità bianca. Scelta
+dell'alimentatore e dei cavi di sezione adeguata.
+
+![Alimentatore 5V](docs/images/03-alimentatore.jpg)
+
+### 3.5 Accessori
+
+Cavi flat HUB75, cavetti power con capicorda, eventuale scheda di adattamento/bonnet, case o supporto.
+
+![Cavi e accessori](docs/images/03-accessori.jpg)
+
+---
+
+## 4. Preparazione del Raspberry Pi
+
+- Download e flash del sistema operativo (Raspberry Pi OS) con Raspberry Pi Imager.
+- Configurazione iniziale: hostname (`led01`), utente, SSH, Wi-Fi.
+- Aggiornamento pacchetti e installazione dipendenze:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git cmake build-essential python3-dev python3-pip
+```
+
+- **Disabilitazione dell'audio on-board** (`dtparam=audio=off` in `/boot/firmware/config.txt`): entra in conflitto
+  con la libreria perché usa lo stesso hardware di temporizzazione.
+- Eventuale `isolcpus=3` in `cmdline.txt` per ridurre lo sfarfallio.
+
+![Raspberry Pi Imager](docs/images/04-imager.png)
+
+![Primo accesso via SSH](docs/images/04-ssh.png)
+
+---
+
+## 5. Cablaggio e alimentazione
+
+### 5.1 Collegamento Pi ↔ pannello
+
+Schema dei pin GPIO utilizzati con `hardware_mapping = regular` (riferimento: `wiring.md` della libreria).
+
+![Schema di cablaggio GPIO → HUB75](docs/images/05-schema-cablaggio.png)
+
+![Collegamento reale dei cavi al Raspberry](docs/images/05-collegamento-pi.jpg)
+
+### 5.2 Chain di due pannelli
+
+Il secondo pannello si collega all'uscita (`OUTPUT`) del primo con un flat HUB75: risultato 128×32 logici
+(`--led-cols=64 --led-rows=32 --led-chain=2`).
+
+![Chain dei due pannelli](docs/images/05-chain-pannelli.jpg)
+
+### 5.3 Alimentazione dei pannelli
+
+Ogni pannello va alimentato direttamente dall'alimentatore, **non** attraverso il Raspberry. Attenzione a polarità
+(rosso +5V / nero GND).
+
+![Cablaggio alimentazione](docs/images/05-alimentazione.jpg)
+
+> ⚠️ Controllare sempre polarità e tensione **prima** di collegare l'alimentatore alla rete.
+
+---
+
+## 6. Primo accensione: gli esperimenti con la libreria
+
+### 6.1 Compilazione della libreria
+
+```bash
+git clone https://github.com/hzeller/rpi-rgb-led-matrix.git
+cd rpi-rgb-led-matrix
+make -C examples-api-use
+```
+
+### 6.2 Prima demo
+
+```bash
+sudo ./examples-api-use/demo -D0 --led-rows=32 --led-cols=64 --led-chain=2 --led-panel-type=FM6126A
+```
+
+Esperimenti da documentare: demo `-D0` … `-D11`, variazione di `--led-brightness`, `--led-slowdown-gpio`,
+`--led-pwm-bits`, cambio di hardware mapping.
+
+![Primo "hello world" sui pannelli](docs/images/06-prima-accensione.jpg)
+
+![Demo ufficiale in esecuzione](docs/images/06-demo-in-esecuzione.jpg)
+
+### 6.3 Testo e immagini
+
+Prove con `text-example` (font BDF), `scrolling-text-example` e `led-image-viewer`.
+
+![Test testo scorrevole](docs/images/06-testo.jpg)
+
+### 6.4 Binding Python
+
+```bash
+cd rpi-rgb-led-matrix/bindings/python
+pip install --break-system-packages scikit-build-core
+pip install --break-system-packages .
+python3 -c "from rgbmatrix import RGBMatrix; print('OK')"
+```
+
+---
+
+## 7. Problemi incontrati e soluzioni
+
+| Sintomo | Causa | Soluzione |
+|---|---|---|
+| Immagine rumorosa / colori errati | Pannello con driver FM6126A | `--led-panel-type=FM6126A` |
+| Sfarfallio | Pi troppo veloce rispetto al pannello | Aumentare `--led-slowdown-gpio` (2 → 3/4) |
+| Pannelli che non si accendono | Alimentazione insufficiente / polarità | Verificare alimentatore e cavi |
+| Righe o metà immagine sbagliate | Hardware mapping / multiplexing errati | Provare `--led-multiplexing` |
+| _da completare_ | _…_ | _…_ |
+
+![Esempio di sfarfallio / problema riscontrato](docs/images/07-problema.jpg)
+
+---
+
+## 8. Dal test al progetto Python
+
+Dopo le demo C++ si è passati ai binding Python:
+
+1. Primo script minimo (`test_led_testo.py`): testo scorrevole sul pannello.
+2. Wrapper `RGBMatrix` e double buffering (`SwapOnVsync`).
+3. Rendering con Pillow e architettura a `Scene`.
+4. Web app Flask per controllare i contenuti dal browser.
+5. Layer Agent LLM per comandare le demo con linguaggio naturale.
+
+Dettagli in [ARCHITETTURA.md](ARCHITETTURA.md).
+
+![Prima versione del progetto Python](docs/images/08-primo-script-python.jpg)
+
+![Web UI di controllo](docs/images/08-web-ui.png)
+
+---
+
+## 9. Setup finale
+
+![Setup finale completo](docs/images/09-setup-finale.jpg)
+
+![Demo in esecuzione (meteo, ticker, Pac-Man, …)](docs/images/09-demo-finali.jpg)
+
+---
+
+## 10. Prossimi passi
+
+- [ ] _Idea 1_
+- [ ] _Idea 2_
+- [ ] Case / cornice definitiva per i pannelli
+- [ ] _…_
+
+---
+
+## Risorse utili
+
+- Libreria: <https://github.com/hzeller/rpi-rgb-led-matrix>
+- Wiring: <https://github.com/hzeller/rpi-rgb-led-matrix/blob/master/wiring.md>
+- Binding Python: <https://github.com/hzeller/rpi-rgb-led-matrix/tree/master/bindings/python>

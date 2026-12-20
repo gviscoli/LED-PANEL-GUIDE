@@ -15,7 +15,7 @@ Funzionalità:
 8. **Layer Agent LLM**: chatbot vocale/testuale che attiva le demo tramite linguaggio naturale (AWS Bedrock Nova Micro o Ollama llama3.2)
 9. Web app servita in **HTTPS** (certificato self-signed `cert.pem`/`key.pem`, vedi sotto)
 
-Per l'architettura completa vedi [ARCHITETTURA.md](ARCHITETTURA.md); la guida alle funzionalità è in [TUTORIAL.md](TUTORIAL.md).
+Per l'architettura completa vedi [ARCHITETTURA.md](ARCHITETTURA.md).
 
 ![Architettura logica a layer](docs/architettura.png)
 
@@ -146,14 +146,11 @@ L'agente supporta due backend selezionabili dalla UI. La configurazione si legge
 | `AGENT_BACKEND` | `ollama` | Backend attivo (`bedrock` \| `ollama`) |
 | `AWS_DEFAULT_REGION` | `eu-central-1` | Regione AWS Bedrock |
 | `AGENT_BEDROCK_MODEL` | `eu.amazon.nova-micro-v1:0` | Model ID |
-| `OLLAMA_URL` | `http://192.100.1.211:11434` | URL server Ollama (LAN) |
+| `OLLAMA_URL` | `http://localhost:11434` | URL server Ollama (LAN) |
 | `AGENT_OLLAMA_MODEL` | `llama3.2` | Modello Ollama |
 | `NVD_API_KEY` | — | Opzionale, per l'API NVD (CVE) |
 
-Esempio con Ollama su server separato dalla LAN:
-```bash
-OLLAMA_URL=http://192.168.1.50:11434 sudo -E python3 app.py
-```
+
 
 Per Bedrock servono le credenziali AWS in `~/.aws/credentials` o come env vars
 (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, più `AWS_SESSION_TOKEN` se temporanee), anche in `agent.conf`.
