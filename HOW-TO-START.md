@@ -62,13 +62,13 @@ Cose da annotare dall'esplorazione:
 
 | Componente | Modello / specifiche | Quantità | Dove acquistato | Prezzo |
 |---|---|---|---|---|
-| Single-board computer | Raspberry Pi 3 | 1 | _da completare_ | _…_ |
-| Pannelli LED RGB | 64×32, HUB75, driver FM6126A | 2 | _da completare_ | _…_ |
+| Single-board computer | Raspberry Pi 3 | 1 | https://www.amazon.it/Raspberry-PI-3B-1GB-Pi%C3%B9/dp/B0BNJPL4MW/ | 60€ |
+| Pannelli LED RGB | 64×32, HUB75, driver FM6126A | 2 | https://www.amazon.it/Waveshare-Full-Color-Matrix-Adjustable-Brightness/dp/B0CLV5MHPX | 35€ |
 | Alimentatore | 5V, _…_ A | 1 | _da completare_ | _…_ |
 | Microsd | _…_ GB, classe _…_ | 1 | _da completare_ | _…_ |
 | Cavi / connettori | Flat HUB75, cavi power | _…_ | _da completare_ | _…_ |
-| Bonnet / HAT (opzionale) | _…_ | _…_ | _da completare_ | _…_ |
-| Casse Bluetooth (audio) | _…_ | 1 | _da completare_ | _…_ |
+| Bonnet / HAT (opzionale) | _…_ | _…_ | https://www.amazon.it/dp/B0FHJRTJTH?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1 | 23€ |
+| Casse Bluetooth (audio) | Panasonic SC-HTB200EGK | 1 | https://www.amazon.it/Panasonic-SC-HTB200EGK-Soundbox-Bluetooth-Nero/dp/B07CJ371FZ/ | circa 85€ |
 
 ![Panoramica di tutti i componenti acquistati](docs/images/03-componenti-panoramica.jpg)
 
