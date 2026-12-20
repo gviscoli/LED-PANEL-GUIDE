@@ -27,14 +27,16 @@ L'idea è nata come semplice sperimentazione con il Raspberry Pi: volevo costrui
 interagire con dei sensori. Il primo progetto è stato proprio questo: collegare il Raspberry a un sensore di
 umidità, recuperarne i dati e visualizzarli su uno schermo.
 
-![Primo esperimento: Raspberry Pi con sensore di umidità](docs/images/01-sensore-umidita.jpg)
-
 Proseguendo con gli esperimenti mi sono imbattuto in un lavoro di **Henner Zeller**, *Controlling RGB LED display
-with Raspberry Pi GPIO*, cioè la libreria [rpi-rgb-led-matrix](https://github.com/hzeller/rpi-rgb-led-matrix).
+with Raspberry Pi GPIO* e in particolare con lo sviluppo della libreria [rpi-rgb-led-matrix](https://github.com/hzeller/rpi-rgb-led-matrix).
 Vedere dei pannelli LED RGB pilotati direttamente dai pin GPIO è stata l'ispirazione per passare dai dati su uno
 schermo a qualcosa di più visivo e "vivo", e per realizzare i primi progetti raccontati in questo repository.
 
-![Ispirazione: il progetto di Henner Zeller](docs/images/01-idea.jpg)
+Dopo aver realizzato i primi esperimenti che mi hanno portato a selezionare Hardware e librerie adatte al mio progetto, ho incominciato a realizzare una erie di demo (elencate nella tabella successive), utilizzando diverse tecniche di programmazione led.
+
+Ulteriore step è stato quello di visualizzare sui LED informazioni provenienti da servizi tramite API pubbliche (es. Open.Meteo, Yahoo Finance e uno dei provider dedicatio per NVD NIST) e CISA KEV (vulnerabilità attivamente sfruttate).
+
+Infine ho esteso la soluzione introducendo le capacità di iterazione con il sistema attraverso comandi in linguaggio naturale che sfruttano un Agente dedicato che interpreta la richiesta dell'utente e attraverso di un modello LLM (Cloud o Locale) attiva la scena desiderata.
 
 ### Le demo: cosa si può mostrare sui pannelli
 
