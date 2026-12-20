@@ -74,7 +74,6 @@ In sintesi, le differenze tecniche si riducono a tre assi:
 
 Le scene possono essere lanciate dalla web app, messe in playlist, o richieste in linguaggio naturale all'agente LLM.
 
-![Raccolta delle demo disponibili](docs/images/01-demo-collage.jpg)
 
 ---
 
@@ -155,7 +154,7 @@ Opzionale l'acuisto di una Soundbar per gli effetti sonori
 ## 4. Preparazione del Raspberry Pi
 
 - Download e flash del sistema operativo (Raspberry Pi OS) con Raspberry Pi Imager.
-- Configurazione iniziale: hostname (`led01`), utente, SSH, Wi-Fi.
+- Configurazione iniziale: hostname (`TBD`), utente, SSH, Wi-Fi.
 - Aggiornamento pacchetti e installazione dipendenze:
 
 ```bash
@@ -163,8 +162,7 @@ sudo apt-get update
 sudo apt-get install -y git cmake build-essential python3-dev python3-pip
 ```
 
-- **Disabilitazione dell'audio on-board** (`dtparam=audio=off` in `/boot/firmware/config.txt`): entra in conflitto
-  con la libreria perché usa lo stesso hardware di temporizzazione.
+- **Disabilitazione dell'audio on-board** (`dtparam=audio=off` in `/boot/firmware/config.txt`): entra in conflitto con la libreria perché usa lo stesso hardware di temporizzazione.
 - Eventuale `isolcpus=3` in `cmdline.txt` per ridurre lo sfarfallio.
 
 ![Raspberry Pi Imager](docs/images/04-imager.png)
