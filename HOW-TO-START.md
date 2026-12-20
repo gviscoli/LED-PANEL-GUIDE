@@ -99,7 +99,7 @@ dell'alimentatore e dei cavi di sezione adeguata.
 
 Cavi flat HUB75, cavetti power con capicorda, eventuale scheda di adattamento/bonnet, case o supporto.
 
-![Cavi e accessori](docs/images/03-cavi.jpg)
+![Cavi e accessori](docs/images/03-Adafruit Triple LED Matrix Bonnet per Raspberry Pi.jpg)
 
 ![Cavi e accessori](docs/images/03-cavi.jpg)
 
@@ -107,9 +107,8 @@ Cavi flat HUB75, cavetti power con capicorda, eventuale scheda di adattamento/bo
 
 Opzionale l'acuisto di una Soundbar per gli effetti sonori
 
-![Soundbar](docs/images/Soundbar.JPEG)
+![Soundbar](docs/images/03-Soundbar.JPEG)
 
-https://www.amazon.it/Panasonic-SC-HTB200EGK-Soundbox-Bluetooth-Nero/dp/B07CJ371FZ/
 
 ---
 
