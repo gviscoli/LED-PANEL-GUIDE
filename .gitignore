@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+results/*.db
+*.egg-info/
+.DS_Store
+.pytest_cache/
+.claude/
+logs/
+*.pem
+Joan Baez - Blowin' In The Wind.mp3
+Oblivion - StarWaves.mp3
+Project Hail Mary - God willing.mp3
+Pink Floyd - Shine On You Crazy Diamond.mp3
+Rolling Stones - Gimme Shelter.mp3
+Lord of Ring - The Road To Isengard.mp3
+Beatles Jhon Lennon- Imagine.mp3
+Elton John - Tiny Dancer.mp3
+Interstellar Main Theme.mp3
+Batman - A Dark Knight.mp3
+Transformer -  Tomb Of The Primes.mp3
+Transformer - Prime.mp3
+Steve Jobs - 16. The nature of people.mp3
+Steve Jobs - 12. Revenge.mp3
+Enigma - Alan Turing's Legacy.mp3
+Enigma - The Imitation Game.mp3
