@@ -105,7 +105,7 @@ Cavi flat HUB75, cavetti power con capicorda, eventuale scheda di adattamento/bo
 
 Opzionale l'acuisto di una Soundbar per gli effetti sonori
 
-![Soundbar](docs/images/Soundbar.jpg)
+![Soundbar](docs/images/Soundbar.JPEG)
 
 https://www.amazon.it/Panasonic-SC-HTB200EGK-Soundbox-Bluetooth-Nero/dp/B07CJ371FZ/
 
