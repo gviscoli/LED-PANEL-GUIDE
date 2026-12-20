@@ -5,8 +5,6 @@ libreria, la scelta e l'acquisto dell'hardware, il cablaggio, i primi esperiment
 Per l'architettura software finale vedi [ARCHITETTURA.md](ARCHITETTURA.md), per installazione ed esecuzione il
 [README.md](README.md).
 
-> **Come usare i placeholder immagine**: ogni sezione contiene righe del tipo `![descrizione](docs/images/nome.jpg)`.
-> Salva le tue foto in `docs/images/` con il nome indicato (o modifica il percorso) e verranno mostrate automaticamente.
 
 ## Indice
 
@@ -25,12 +23,50 @@ Per l'architettura software finale vedi [ARCHITETTURA.md](ARCHITETTURA.md), per 
 
 ## 1. L'idea
 
-<!-- Racconta qui da dove è partita la curiosità: un video, un'insegna LED vista da qualche parte, la voglia di
-     un display "da scrivania" controllabile da browser, ecc. -->
+L'idea è nata come semplice sperimentazione con il Raspberry Pi: volevo costruire un sistema capace di
+interagire con dei sensori. Il primo progetto è stato proprio questo: collegare il Raspberry a un sensore di
+umidità, recuperarne i dati e visualizzarli su uno schermo.
 
-_Da completare: motivazione, obiettivi iniziali, budget e tempo che volevi dedicarci._
+![Primo esperimento: Raspberry Pi con sensore di umidità](docs/images/01-sensore-umidita.jpg)
 
-![Ispirazione / idea iniziale](docs/images/01-idea.jpg)
+Proseguendo con gli esperimenti mi sono imbattuto in un lavoro di **Henner Zeller**, *Controlling RGB LED display
+with Raspberry Pi GPIO*, cioè la libreria [rpi-rgb-led-matrix](https://github.com/hzeller/rpi-rgb-led-matrix).
+Vedere dei pannelli LED RGB pilotati direttamente dai pin GPIO è stata l'ispirazione per passare dai dati su uno
+schermo a qualcosa di più visivo e "vivo", e per realizzare i primi progetti raccontati in questo repository.
+
+![Ispirazione: il progetto di Henner Zeller](docs/images/01-idea.jpg)
+
+### Le demo: cosa si può mostrare sui pannelli
+
+Col tempo il progetto è cresciuto in una collezione di *scene*. Tutte condividono la stessa interfaccia (la classe
+astratta `Scene`) e lo stesso loop di rendering a 30 FPS, ma si differenziano per **origine del contenuto**,
+**parametri** e **dipendenze esterne**. L'elenco completo è in [ARCHITETTURA.md](ARCHITETTURA.md#scene-disponibili).
+
+| Tipologia | Scene | Come si differenzia tecnicamente |
+|---|---|---|
+| **Testo scorrevole** | `text` | Contenuto fornito a runtime (`text`, `color`, `speed`, `loop`); supporta emoji inline con shortcode `:nome:`. |
+| **Animazioni "retro-game"** | `pacman`, `pacman2`, `donkeykong` | Sprite e movimento generati a codice, un solo parametro (`speed`). Nessuna dipendenza di rete. |
+| **Cinema / spazio / sport** | `interstellar`, `luna`, `f1` | Animazioni dedicate; `f1` accetta `track_name` per scegliere il tracciato. |
+| **A tema (festività)** | `christmas`, `halloween`, `easter`, `epifania` | Grafica stagionale con testo personalizzabile (`custom_text`). |
+| **Brand promo** | `accenture`, `aws`, `microsoft`, `google`, `anthropic`, `nvidia`, `ibm`, `redhat` | Logo da `assets/images/<brand>/` + banner da `assets/RollingText/<brand>/`; un file per brand, stessa struttura. |
+| **Generica Immagine + Testo** | `imagetext` | Come le brand promo ma parametrica (`image`, `text_file`, `color`, `speed`): non serve scrivere nuovo codice. |
+| **Slideshow** | `slideshow` | Legge le immagini di una cartella (`folder`) e le alterna con effetti di transizione. |
+| **Dati live** | `weather`, `stocks` | Un *provider* in thread daemon interroga API pubbliche (Open-Meteo, Yahoo Finance, senza API key); la scena legge l'ultimo dato in cache. |
+| **Cybersecurity** | `nvd`, `cisa_kev` | Provider dedicato per NVD NIST (ultime 24h, colori per gravità CVSS) e CISA KEV (vulnerabilità attivamente sfruttate). |
+| **Controllo** | `blank` | Schermo spento. |
+
+In sintesi, le differenze tecniche si riducono a tre assi:
+
+1. **Contenuto statico vs dinamico**: le demo grafiche e i brand usano asset locali; meteo, borsa e CVE dipendono
+   da dati remoti aggiornati in background, così il rendering non si blocca mai su una richiesta di rete.
+2. **Codice dedicato vs parametrico**: Pac-Man, Donkey Kong o F1 hanno una classe con la propria logica di
+   animazione; `imagetext` e `text` coprono invece molti casi cambiando solo i parametri.
+3. **Audio**: a ogni scena può essere associata una traccia (cartella `assets/audio/<demo>/`), riprodotta in loop
+   via PulseAudio, oppure scelta con il parametro `audio_track`.
+
+Le scene possono essere lanciate dalla web app, messe in playlist, o richieste in linguaggio naturale all'agente LLM.
+
+![Raccolta delle demo disponibili](docs/images/01-demo-collage.jpg)
 
 ---
 
