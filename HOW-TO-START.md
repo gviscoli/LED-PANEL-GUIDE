@@ -99,9 +99,9 @@ dell'alimentatore e dei cavi di sezione adeguata.
 
 Cavi flat HUB75, cavetti power con capicorda, eventuale scheda di adattamento/bonnet, case o supporto.
 
-![Cavi e accessori](docs/images/03-Adafruit Triple LED Matrix Bonnet per Raspberry Pi.jpg)
+![Cavi e accessori_1](docs/images/03-Adafruit Triple LED Matrix Bonnet per Raspberry Pi.jpg)
 
-![Cavi e accessori](docs/images/03-cavi.jpg)
+![Cavi e accessori_2](docs/images/03-cavi.jpg)
 
 ### 3.6 Soundbar
 
