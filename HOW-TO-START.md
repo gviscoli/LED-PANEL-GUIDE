@@ -2,8 +2,8 @@
 
 Questa guida racconta il percorso dall'idea iniziale al primo testo scorrevole sui pannelli: l'esplorazione della
 libreria, la scelta e l'acquisto dell'hardware, il cablaggio, i primi esperimenti sul Raspberry Pi.
-Per l'architettura software finale vedi [ARCHITETTURA.md](ARCHITETTURA.md), per installazione ed esecuzione il
-[README.md](README.md).
+
+Per l'architettura software finale vedi [ARCHITETTURA.md](ARCHITETTURA.md), per installazione ed esecuzione il [README.md](README.md).
 
 
 ## Indice
@@ -24,15 +24,21 @@ Per l'architettura software finale vedi [ARCHITETTURA.md](ARCHITETTURA.md), per 
 ## 1. L'idea
 
 L'idea è nata come semplice sperimentazione con il Raspberry Pi: volevo costruire un sistema capace di
-interagire con dei sensori. Il primo progetto è stato proprio questo: collegare il Raspberry a un sensore di
-umidità, recuperarne i dati e visualizzarli su uno schermo.
+interagire con dei sensori di diverso tipo per recuperare dall'ambiente circostante delle informazioni per poi eseguire delle azioni.
+
+Il primo progetto è stato proprio questo: collegare il Raspberry a un sensore di umidità, recuperarne i dati e visualizzarli su uno schermo.
 
 Proseguendo con gli esperimenti mi sono imbattuto in un lavoro di **Henner Zeller**, *Controlling RGB LED display
 with Raspberry Pi GPIO* e in particolare con lo sviluppo della libreria [rpi-rgb-led-matrix](https://github.com/hzeller/rpi-rgb-led-matrix).
-Vedere dei pannelli LED RGB pilotati direttamente dai pin GPIO è stata l'ispirazione per passare dai dati su uno
-schermo a qualcosa di più visivo e "vivo", e per realizzare i primi progetti raccontati in questo repository.
 
-Dopo aver realizzato i primi esperimenti che mi hanno portato a selezionare Hardware e librerie adatte al mio progetto, ho incominciato a realizzare una erie di demo (elencate nella tabella successive), utilizzando diverse tecniche di programmazione led.
+Vedere dei pannelli LED RGB pilotati direttamente dai pin GPIO è stata l'ispirazione per passare dai dati su uno
+schermo a qualcosa di più visivo e "vivo".
+
+Quindi mi sono cimentato nel capire in prima battuta che tipo di Hardware era necessario ed ho esplorato i limiti dei pannelli LED. Ho deciso quindi di acquistare il mio primo pannello LED da Amazon. Avevo letto su diversi siti che i pannelli spesso arrivavano con difetti o in alcuni casi non funzionanti. Nel mio caso sono stato fortunato, la mia prima scelta è stata anche quella corretta perchè i pannelli erano perfettamente funzionanti. In realtà, dall'acquisto al vero test su strada sono passati diversi mesi...
+
+I primi test sono stati implmentati utilizzando direttamente la libreria C++ con le demo ufficiali, per poi passare ai binding Python e realizzare il progetto finale.
+
+Dopo aver realizzato i primi esperimenti che mi hanno portato a selezionare le librerie adatte al mio progetto, ho incominciato a realizzare una serie di demo (elencate nella tabella successive), utilizzando diverse tecniche di programmazione led.
 
 Ulteriore step è stato quello di visualizzare sui LED informazioni provenienti da servizi tramite API pubbliche (es. Open.Meteo, Yahoo Finance e uno dei provider dedicatio per NVD NIST) e CISA KEV (vulnerabilità attivamente sfruttate).
 
