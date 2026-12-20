@@ -94,9 +94,6 @@ Cose da annotare dall'esplorazione:
 - **Demo incluse** (`demo`, `text-example`, `scrolling-text-example`, `image-example`) usate per i primi test.
 - **Documentazione letta**: README principale, `wiring.md`, sezione troubleshooting, pagina dei binding Python.
 
-![Repository GitHub della libreria](docs/images/02-github-libreria.png)
-
-![Esempio di demo ufficiale della libreria](docs/images/02-demo-ufficiali.jpg)
 
 ---
 
@@ -115,7 +112,6 @@ Nella seguente tabellavengono elencati i componenti della mia installazione:
 | Bonnet / HAT (opzionale) | Adafruit Triple LED Matrix Bonnet per Raspberry Pi  |1 | https://www.amazon.it/dp/B0FHJRTJTH?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1 | 23€ |
 | Casse Bluetooth (audio) | Panasonic SC-HTB200EGK | 1 | https://www.amazon.it/Panasonic-SC-HTB200EGK-Soundbox-Bluetooth-Nero/dp/B07CJ371FZ/ | circa 85€ |
 
-![Panoramica di tutti i componenti acquistati](docs/images/03-componenti-panoramica.jpg)
 
 ### 3.2 Raspberry Pi 3
 
@@ -129,7 +125,7 @@ Perché un Pi 3: disponibilità, costo, compatibilità con la libreria. Limiti n
 Cosa guardare prima dell'acquisto: **pitch** (distanza tra i LED, es. P3 / P4 / P5), **scan rate**, **driver chip**
 (il nostro è FM6126A: richiede il flag `--led-panel-type=FM6126A`), connettore HUB75 e qualità delle foto/recensioni.
 
-![Pannello LED 64x32](docs/images/03-Waveshare RGB Full-Color LED Matrix Panel.jpg)
+![Pannello LED 64x32](docs/images/03-Waveshare_RGB_Full-Color_LED_Matrix_Panel.jpg)
 
 
 ### 3.4 Alimentazione
