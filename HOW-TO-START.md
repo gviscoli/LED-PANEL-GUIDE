@@ -99,7 +99,15 @@ dell'alimentatore e dei cavi di sezione adeguata.
 
 Cavi flat HUB75, cavetti power con capicorda, eventuale scheda di adattamento/bonnet, case o supporto.
 
-![Cavi e accessori](docs/images/03-accessori.jpg)
+![Cavi e accessori](docs/images/03-accessori.jpeg)
+
+### 3.6 Soundbar
+
+Opzionale l'acuisto di una Soundbar per gli effetti sonori
+
+![Soundbar](docs/images/Soundbar.jpg)
+
+https://www.amazon.it/Panasonic-SC-HTB200EGK-Soundbox-Bluetooth-Nero/dp/B07CJ371FZ/
 
 ---
 
